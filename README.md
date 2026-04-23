@@ -11,7 +11,7 @@ pinned: false
 
 # Job Application Agent
 
-An agentic AI system that analyses your CV against a job description and generates a complete application package using LangChain.
+An agentic AI system that analyses your CV against a job description and generates a complete application package using Groq + Llama 3.3.
 
 ## What it does
 
@@ -27,20 +27,20 @@ Upload your CV + paste a job description (or URL) → get:
 ```
 CV (PDF) + Job Description
         ↓
-Chain 1: Gap Analysis      (LangChain + Gemini)
+Chain 1: Gap Analysis      (Groq + Llama 3.3)
         ↓
-Chain 2: CV Rewrite        (LangChain + Gemini)
+Chain 2: CV Rewrite        (Groq + Llama 3.3)
         ↓
-Chain 3: Cover Letter      (LangChain + Gemini)
+Chain 3: Cover Letter      (Groq + Llama 3.3)
         ↓
-Chain 4: Interview Tips    (LangChain + Gemini)
+Chain 4: Interview Tips    (Groq + Llama 3.3)
         ↓
 Output: Markdown preview + .docx download
 ```
 
 ## Stack
-- LangChain (chain orchestration)
-- Gemini 2.5 Flash (free tier)
+- Groq API (LLM hosting)
+- Llama 3.3 70B (Meta open source model)
 - Gradio 5.23
 - python-docx (document generation)
 - BeautifulSoup (URL scraping)
@@ -49,6 +49,6 @@ Output: Markdown preview + .docx download
 
 ```bash
 pip install -r requirements.txt
-export GEMINI_API_KEY="your-key"
+export GROQ_API_KEY="your-key"
 python3 app.py
 ```
